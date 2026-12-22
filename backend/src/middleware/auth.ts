@@ -41,7 +41,7 @@ export async function isStaff(req: Request, res: Response, next: NextFunction) {
         });
     }
     const payload = req.user as AuthJwtPayload;
-    if (payload.role && payload.role !== 'Staff') {
+    if (payload.role !== 'Staff') {
         return res
             .status(403)
             .json({ statuscode: 403, message: 'Forbidden: Staff access required' });
@@ -57,7 +57,7 @@ export async function isTechnician(req: Request, res: Response, next: NextFuncti
         });
     }
     const payload = req.user as AuthJwtPayload;
-    if (payload.role && payload.role !== 'Technician') {
+    if (payload.role !== 'Technician') {
         return res
             .status(403)
             .json({ statuscode: 403, message: 'Forbidden: Technician access required' });
@@ -73,7 +73,7 @@ export async function isCustomer(req: Request, res: Response, next: NextFunction
         });
     }
     const payload = req.user as AuthJwtPayload;
-    if (payload.role && payload.role !== 'Customer') {
+    if (payload.role !== 'Customer') {
         return res
             .status(403)
             .json({ statuscode: 403, message: 'Forbidden: Customer access required' });
