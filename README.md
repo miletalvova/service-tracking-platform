@@ -105,7 +105,7 @@ See [frontend/README.md](frontend/README.md) for frontend setup instructions.
  
 ## CI/CD
  
-The project uses GitHub Actions to automatically build and push a Docker image to Docker Hub on every push to `main`.
+GitHub Actions builds the backend on every pull request and push to `main`. A push to `main` also publishes a Docker image to Docker Hub, runs the database migrations and triggers the Render deployment. Tests are not part of the pipeline yet.
  
 Docker Hub: [hub.docker.com/r/leta373/service-tracking-backend](https://hub.docker.com/repository/docker/leta373/service-tracking-backend/general)
  
@@ -127,4 +127,4 @@ The backend is containerized and deployed to Render, and the database to Aiven. 
 | CI/CD | Complete |
 | Frontend | In Progress |
 | WebSockets | Planned |
-| Tests | Planned |
+| Tests | In Progress (one API integration test so far) |
