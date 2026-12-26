@@ -1,0 +1,67 @@
+.admin-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.admin-page h1 {
+    margin: 0;
+    color: #172b2a;
+    font-size: 1.9rem;
+}
+
+.admin-subtitle {
+    margin: .5rem 0 1.75rem;
+    color: #64748b;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.admin-card {
+    padding: 1.75rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .08);
+    overflow-x: auto;
+}
+
+.admin-card h2 {
+    margin: 0 0 1.25rem;
+    color: #218073;
+    font-size: 1.2rem;
+}
+
+.admin-card .form-group input {
+    min-width: 0;
+}
+
+.admin-select {
+    padding: .8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: white;
+    font-size: 1rem;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: .7rem .5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+@media (max-width: 800px) {
+    .admin-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

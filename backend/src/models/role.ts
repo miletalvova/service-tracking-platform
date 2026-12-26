@@ -2,12 +2,14 @@ import { Sequelize, DataTypes, Model } from 'sequelize';
 import type { InferAttributes, InferCreationAttributes } from 'sequelize';
 import type { User } from './user.js';
 
+export type RoleName = 'Customer' | 'Staff' | 'Technician' | 'Admin';
+
 export class Role extends Model<
     InferAttributes<Role>,
     InferCreationAttributes<Role, { omit: 'id' }>
 > {
     declare id: number;
-    declare name: 'Customer' | 'Staff' | 'Technician';
+    declare name: RoleName;
     declare Users?: User[];
 
     static associate(models: { User: typeof User }) {

@@ -4,6 +4,7 @@ import LoginPage from '../pages/LoginPage';
 import CustomerDashboard from '../pages/CustomerDashboard';
 import StaffDashboard from '../pages/StaffDashboard';
 import TechnicianDashboard from '../pages/TechnicianDashboard';
+import AdminDashboard from '../pages/AdminDashboard';
 import RoleRoute from './RoleRoute';
 import RegisterPage from '../pages/RegisterPage';
 
@@ -16,6 +17,7 @@ export default function AppRoutes() {
             <Route path="/customer" element={<RoleRoute allowedRoles={["Customer"]}><CustomerDashboard /></RoleRoute>} />
             <Route path="/staff" element={<RoleRoute allowedRoles={["Staff"]}><StaffDashboard /></RoleRoute>} />
             <Route path="/technician" element={<RoleRoute allowedRoles={["Technician"]}><TechnicianDashboard /></RoleRoute>} />
+            <Route path="/admin" element={<RoleRoute allowedRoles={["Admin"]}><AdminDashboard /></RoleRoute>} />
         </Routes>
     )
 }

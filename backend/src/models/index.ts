@@ -15,6 +15,7 @@ import { seedRoles } from '../seeders/roles.js';
 import { seedStatuses } from '../seeders/statuses.js';
 import { seedServices } from '../seeders/services.js';
 import { seedLocations } from '../seeders/locations.js';
+import { seedAdmin } from '../seeders/admin.js';
 
 const { DATABASE_NAME, ADMIN_USERNAME, ADMIN_PASSWORD, DATABASE_HOST, DATABASE_PORT, DIALECT } =
     process.env;
@@ -80,6 +81,7 @@ export const db: Models = {
         await seedStatuses();
         await seedServices();
         await seedLocations();
+        await seedAdmin();
     } catch (error) {
         console.error('Unable to connect to the database:', error);
     }

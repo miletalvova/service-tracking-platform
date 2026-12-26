@@ -80,3 +80,19 @@ export async function isCustomer(req: Request, res: Response, next: NextFunction
     }
     next();
 }
+
+export async function isAdmin(req: Request, res: Response, next: NextFunction) {
+    if (!req.user) {
+        return res.status(401).json({
+            statuscode: 401,
+            message: 'Unauthorized access: user information not found in request',
+        });
+    }
+    const payload = req.user as AuthJwtPayload;
+    if (payload.role !== 'Admin') {
+        return res
+            .status(403)
+            .json({ statuscode: 403, message: 'Forbidden: Admin access required' });
+    }
+    next();
+}

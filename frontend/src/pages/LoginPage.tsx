@@ -38,6 +38,10 @@ function LoginPage() {
           case 'Technician':
             navigate('/technician');
             break;
+
+          case 'Admin':
+            navigate('/admin');
+            break;
           default:
             navigate('/');
         }

@@ -47,9 +47,6 @@
                                     },
                                     "password": {
                                         "example": "any"
-                                    },
-                                    "role": {
-                                        "example": "any"
                                     }
                                 }
                             }
@@ -96,7 +93,9 @@
         },
         "/api/services/": {
             "get": {
-                "tags": ["Services"],
+                "tags": [
+                    "Services"
+                ],
                 "summary": "Get all services",
                 "description": "Endpoint to get all services",
                 "responses": {
@@ -146,7 +145,9 @@
                 ]
             },
             "post": {
-                "tags": ["Services"],
+                "tags": [
+                    "Services"
+                ],
                 "summary": "Creates a new service",
                 "description": "Endpoint to create a new service",
                 "responses": {
@@ -209,7 +210,9 @@
         },
         "/api/services/{id}": {
             "get": {
-                "tags": ["Services"],
+                "tags": [
+                    "Services"
+                ],
                 "summary": "Get service by ID",
                 "description": "Endpoint to get details of a specific service by its ID",
                 "parameters": [
@@ -285,7 +288,9 @@
                 ]
             },
             "put": {
-                "tags": ["Services"],
+                "tags": [
+                    "Services"
+                ],
                 "summary": "Updates a service",
                 "description": "Endpoint to update a service",
                 "parameters": [
@@ -375,7 +380,9 @@
                 }
             },
             "delete": {
-                "tags": ["Services"],
+                "tags": [
+                    "Services"
+                ],
                 "summary": "Delete a service",
                 "description": "Endpoint to delete a service",
                 "parameters": [
@@ -454,9 +461,20 @@
         },
         "/api/requests/": {
             "get": {
-                "tags": ["Service Requests"],
+                "tags": [
+                    "Service Requests"
+                ],
                 "summary": "Get all service requests",
                 "description": "Endpoint to get all service requests",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "List of service requests retrieved successfully",
@@ -504,7 +522,9 @@
                 ]
             },
             "post": {
-                "tags": ["Service Requests"],
+                "tags": [
+                    "Service Requests"
+                ],
                 "summary": "Creates a new service request",
                 "description": "Endpoint to create a new service request",
                 "responses": {
@@ -565,9 +585,42 @@
                 }
             }
         },
+        "/api/requests/customer": {
+            "get": {
+                "tags": [
+                    "Service Requests"
+                ],
+                "summary": "Get all active customers service requests by Customer ID",
+                "description": "Endpoint to get all active service requests by Cutomer ID",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "JWT": []
+                    }
+                ]
+            }
+        },
         "/api/requests/{id}": {
             "get": {
-                "tags": ["Service Requests"],
+                "tags": [
+                    "Service Requests"
+                ],
                 "summary": "Get service request by ID",
                 "description": "Endpoint to get details of a specific service request by its ID",
                 "parameters": [
@@ -643,7 +696,9 @@
                 ]
             },
             "put": {
-                "tags": ["Service Requests"],
+                "tags": [
+                    "Service Requests"
+                ],
                 "summary": "Updates a service request",
                 "description": "Endpoint to update a service request",
                 "parameters": [
@@ -733,7 +788,9 @@
                 }
             },
             "delete": {
-                "tags": ["Service Requests"],
+                "tags": [
+                    "Service Requests"
+                ],
                 "summary": "Delete a service request",
                 "description": "Endpoint to delete a service request",
                 "parameters": [
@@ -812,7 +869,9 @@
         },
         "/api/requests/smart": {
             "post": {
-                "tags": ["Service Requests"],
+                "tags": [
+                    "Service Requests"
+                ],
                 "summary": "Creates a new service request",
                 "description": "Endpoint to create a new service request",
                 "responses": {
@@ -875,7 +934,9 @@
         },
         "/api/assignments/": {
             "get": {
-                "tags": ["Job Assignments"],
+                "tags": [
+                    "Job Assignments"
+                ],
                 "summary": "Get all job assignments",
                 "description": "Endpoint to get all job assignments",
                 "responses": {
@@ -925,7 +986,9 @@
                 ]
             },
             "post": {
-                "tags": ["Job Assignments"],
+                "tags": [
+                    "Job Assignments"
+                ],
                 "summary": "Creates a new job assignment",
                 "description": "Endpoint to create a new job assignment",
                 "responses": {
@@ -988,7 +1051,9 @@
         },
         "/api/assignments/recommend/{serviceRequestId}": {
             "get": {
-                "tags": ["Job Assignments"],
+                "tags": [
+                    "Job Assignments"
+                ],
                 "summary": "Recommend a technician for a service request",
                 "description": "Endpoint to recommend the best available technician for a given service request ID",
                 "parameters": [
@@ -1066,7 +1131,9 @@
         },
         "/api/assignments/{id}": {
             "get": {
-                "tags": ["Job Assignments"],
+                "tags": [
+                    "Job Assignments"
+                ],
                 "summary": "Get job assignment by ID",
                 "description": "Endpoint to get details of a specific job assignment by its ID",
                 "parameters": [
@@ -1142,7 +1209,9 @@
                 ]
             },
             "put": {
-                "tags": ["Job Assignments"],
+                "tags": [
+                    "Job Assignments"
+                ],
                 "summary": "Updates a job assignment",
                 "description": "Endpoint to update a job assignment",
                 "parameters": [
@@ -1232,7 +1301,9 @@
                 }
             },
             "delete": {
-                "tags": ["Job Assignments"],
+                "tags": [
+                    "Job Assignments"
+                ],
                 "summary": "Delete a job assignment",
                 "description": "Endpoint to delete a job assignment",
                 "parameters": [
@@ -1311,7 +1382,9 @@
         },
         "/api/technicians/assigned-requests": {
             "get": {
-                "tags": ["Technicians"],
+                "tags": [
+                    "Technicians"
+                ],
                 "summary": "Get all assigned requests",
                 "description": "Endpoint to get all assigned requests",
                 "responses": {
@@ -1365,9 +1438,27 @@
                 ]
             }
         },
+        "/api/technicians/workload": {
+            "get": {
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                }
+            }
+        },
         "/api/technicians/{id}/status": {
             "patch": {
-                "tags": ["Technicians"],
+                "tags": [
+                    "Technicians"
+                ],
                 "summary": "Updates a status of the assignment",
                 "description": "Endpoint to update a status of the assignment",
                 "parameters": [
@@ -1459,7 +1550,9 @@
         },
         "/api/technicians/profile": {
             "patch": {
-                "tags": ["Technicians"],
+                "tags": [
+                    "Technicians"
+                ],
                 "summary": "Updates a profile",
                 "description": "Endpoint to update a profile",
                 "responses": {
@@ -1530,7 +1623,9 @@
         },
         "/api/locations/": {
             "get": {
-                "tags": ["Locations"],
+                "tags": [
+                    "Locations"
+                ],
                 "summary": "Get all locations",
                 "description": "Endpoint to get all locations",
                 "responses": {
@@ -1580,7 +1675,9 @@
                 ]
             },
             "post": {
-                "tags": ["Locations"],
+                "tags": [
+                    "Locations"
+                ],
                 "summary": "Creates a location",
                 "description": "Endpoint to create a location",
                 "responses": {
@@ -1644,9 +1741,33 @@
                 }
             }
         },
+        "/api/locations/search": {
+            "get": {
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "400": {
+                        "description": "Bad Request"
+                    }
+                }
+            }
+        },
         "/api/locations/{id}": {
             "get": {
-                "tags": ["Locations"],
+                "tags": [
+                    "Locations"
+                ],
                 "summary": "Get locations by ID",
                 "description": "Endpoint to get details of a specific location by its ID",
                 "parameters": [
@@ -1722,7 +1843,9 @@
                 ]
             },
             "put": {
-                "tags": ["Locations"],
+                "tags": [
+                    "Locations"
+                ],
                 "summary": "Updates a location",
                 "description": "Endpoint to update a location",
                 "parameters": [
@@ -1812,7 +1935,9 @@
                 }
             },
             "delete": {
-                "tags": ["Locations"],
+                "tags": [
+                    "Locations"
+                ],
                 "summary": "Delete a location",
                 "description": "Endpoint to delete a location",
                 "parameters": [
@@ -1887,6 +2012,92 @@
                         "JWT": []
                     }
                 ]
+            }
+        },
+        "/api/users/customers": {
+            "get": {
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/users/team": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Lists staff and technician accounts (Admin only)",
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "JWT": []
+                    }
+                ]
+            }
+        },
+        "/api/users/": {
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Creates a staff or technician account (Admin only)",
+                "description": "",
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "JWT": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TeamMemberInput"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/statuses/": {
+            "get": {
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
             }
         }
     },
@@ -2096,7 +2307,10 @@
                     },
                     "required": {
                         "type": "array",
-                        "example": ["serviceRequestId", "technicianId"],
+                        "example": [
+                            "serviceRequestId",
+                            "technicianId"
+                        ],
                         "items": {
                             "type": "string"
                         }
@@ -2701,6 +2915,122 @@
                     }
                 }
             },
+            "TeamMemberInput": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "object"
+                    },
+                    "required": {
+                        "type": "array",
+                        "example": [
+                            "firstname",
+                            "lastname",
+                            "email",
+                            "username",
+                            "password",
+                            "role"
+                        ],
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "properties": {
+                        "type": "object",
+                        "properties": {
+                            "firstname": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "example": "string"
+                                    },
+                                    "example": {
+                                        "type": "string",
+                                        "example": "John"
+                                    }
+                                }
+                            },
+                            "lastname": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "example": "string"
+                                    },
+                                    "example": {
+                                        "type": "string",
+                                        "example": "Smith"
+                                    }
+                                }
+                            },
+                            "email": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "example": "string"
+                                    },
+                                    "example": {
+                                        "type": "string",
+                                        "example": "john@example.com"
+                                    }
+                                }
+                            },
+                            "username": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "example": "string"
+                                    },
+                                    "example": {
+                                        "type": "string",
+                                        "example": "johnsmith"
+                                    }
+                                }
+                            },
+                            "password": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "example": "string"
+                                    },
+                                    "example": {
+                                        "type": "string",
+                                        "example": "at-least-8-characters"
+                                    }
+                                }
+                            },
+                            "role": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "example": "string"
+                                    },
+                                    "enum": {
+                                        "type": "array",
+                                        "example": [
+                                            "Staff",
+                                            "Technician"
+                                        ],
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "example": {
+                                        "type": "string",
+                                        "example": "Staff"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "StatusUpdateInput": {
                 "type": "object",
                 "properties": {
@@ -2710,7 +3040,9 @@
                     },
                     "required": {
                         "type": "array",
-                        "example": ["statusId"],
+                        "example": [
+                            "statusId"
+                        ],
                         "items": {
                             "type": "string"
                         }

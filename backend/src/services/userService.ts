@@ -1,5 +1,7 @@
 import db from '../models/index.js';
-import type { UserCreationAttributes } from '../types/user.types.js';
+import createError from 'http-errors';
+import type { NewUser } from '../types/user.types.js';
+import type { RoleName } from '../models/role.js';
 import type { Models } from '../types/model.types.js';
 
 class UserService {
@@ -25,17 +27,35 @@ class UserService {
         });
     }
 
-    async create(data: UserCreationAttributes) {
+    async getTeam() {
+        return this.db.User.findAll({
+            include: [
+                {
+                    model: this.db.Role,
+                    as: 'Role',
+                    where: { name: ['Staff', 'Technician'] },
+                    attributes: ['name'],
+                },
+            ],
+            attributes: ['id', 'FirstName', 'LastName', 'Email', 'Username'],
+            order: [['id', 'DESC']],
+        });
+    }
+
+    async usernameTaken(username: string) {
+        return (await this.db.User.count({ where: { Username: username } })) > 0;
+    }
+
+    async create(data: NewUser, roleName: RoleName) {
         const transaction = await this.db.sequelize.transaction();
         try {
-            const user = await this.db.User.create(data, { transaction });
+            const role = await this.db.Role.findOne({ where: { name: roleName }, transaction });
+            if (!role) {
+                throw createError(500, `Role ${roleName} does not exist`);
+            }
+            const user = await this.db.User.create({ ...data, RoleId: role.id }, { transaction });
 
-            const technicianRole = await this.db.Role.findOne({
-                where: { name: 'Technician' },
-                transaction,
-            });
-
-            if (technicianRole && user.RoleId === technicianRole.id) {
+            if (roleName === 'Technician') {
                 await this.db.TechnicianProfile.create(
                     {
                         userId: user.id,
