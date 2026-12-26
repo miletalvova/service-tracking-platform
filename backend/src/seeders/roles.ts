@@ -1,7 +1,7 @@
-import { Role } from '../models/role.js';
+import { Role, type RoleName } from '../models/role.js';
 
 export async function seedRoles() {
-    const roles = ['Customer', 'Staff', 'Technician'];
+    const roles: RoleName[] = ['Customer', 'Staff', 'Technician', 'Admin'];
     for (const roleName of roles) {
         await Role.findOrCreate({
             where: { name: roleName },

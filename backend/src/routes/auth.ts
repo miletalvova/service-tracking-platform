@@ -6,7 +6,7 @@ import userService from '../services/userService.js';
 import jwt from 'jsonwebtoken';
 
 router.post('/register', async (req: Request, res: Response, next: NextFunction) => {
-    const { firstname, lastname, email, username, password, role } = req.body;
+    const { firstname, lastname, email, username, password } = req.body;
     if (firstname == null) {
         return res
             .status(401)
@@ -40,14 +40,16 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
     }
     const hashedPassword = await bcrypt.hash(password, 10);
     try {
-        await userService.create({
-            FirstName: firstname,
-            LastName: lastname,
-            Email: email,
-            Username: username,
-            EncryptedPassword: hashedPassword,
-            RoleId: role,
-        });
+        await userService.create(
+            {
+                FirstName: firstname,
+                LastName: lastname,
+                Email: email,
+                Username: username,
+                EncryptedPassword: hashedPassword,
+            },
+            'Customer'
+        );
         res.json({ status: 'success', statusCode: 201, message: 'User registered successfully' });
     } catch (err) {
         next(err);

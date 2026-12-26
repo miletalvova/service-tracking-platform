@@ -25,7 +25,9 @@ function Home() {
         ? '/staff'
         : role === 'Technician'
           ? '/technician'
-          : '/register';
+          : role === 'Admin'
+            ? '/admin'
+            : '/register';
 
   return (
     <>

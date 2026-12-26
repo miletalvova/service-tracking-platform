@@ -30,7 +30,7 @@ function RegisterPage() {
     setErrorMessage("");
 
     try {
-      await registerApi(firstname, lastname, email, username, password, 1);
+      await registerApi(firstname, lastname, email, username, password);
 
       setSuccessMessage("Account created successfully! Redirecting to login...");
 
@@ -133,7 +133,7 @@ function RegisterPage() {
 
               <span>
                 <LockIcon fontSize='small' />
-                Admin Invitation
+                Created by admin
               </span>
 
               </div>
@@ -148,7 +148,7 @@ function RegisterPage() {
 
               <span>
                 <LockIcon fontSize='small' />
-                Admin Invitation
+                Created by admin
               </span>
 
               </div>

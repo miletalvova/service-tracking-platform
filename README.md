@@ -31,6 +31,7 @@ Customers submit service requests using natural language. The AI classifies the 
 | Customer | Create and track service requests |
 | Staff | Manage requests, assign technicians, monitor workload |
 | Technician | View assigned jobs, update job status |
+| Admin | Create staff and technician accounts |
  
 ---
  
@@ -127,4 +128,4 @@ The backend is containerized and deployed to Render, and the database to Aiven. 
 | CI/CD | Complete |
 | Frontend | In Progress |
 | WebSockets | Planned |
-| Tests | In Progress (one API integration test so far) |
+| Tests | In Progress (API integration tests for requests and account creation) |

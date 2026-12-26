@@ -160,6 +160,18 @@ const doc = {
                     Status: { type: 'string', example: 'Assigned' },
                 },
             },
+            TeamMemberInput: {
+                type: 'object',
+                required: ['firstname', 'lastname', 'email', 'username', 'password', 'role'],
+                properties: {
+                    firstname: { type: 'string', example: 'John' },
+                    lastname: { type: 'string', example: 'Smith' },
+                    email: { type: 'string', example: 'john@example.com' },
+                    username: { type: 'string', example: 'johnsmith' },
+                    password: { type: 'string', example: 'at-least-8-characters' },
+                    role: { type: 'string', enum: ['Staff', 'Technician'], example: 'Staff' },
+                },
+            },
             StatusUpdateInput: {
                 type: 'object',
                 required: ['statusId'],

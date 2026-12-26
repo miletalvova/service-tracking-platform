@@ -74,6 +74,7 @@ Services-->Claude[Anthropic Claude API]
 | Customer   | Creates and tracks service requests      |
 | Staff      | Manages requests and assigns technicians |
 | Technician | Views assigned jobs and updates status   |
+| Admin      | Creates staff and technician accounts    |
 
 ---
 
@@ -112,7 +113,7 @@ Claude receives a filtered list of available technicians and returns the most su
 
 ## Authentication Flow
 
-1. User registers via `POST /api/auth/register`
+1. Customers register via `POST /api/auth/register`. An admin creates staff and technician accounts via `POST /api/users`
 2. Password is hashed with bcrypt before storage
 3. User logs in via `POST /api/auth/login`
 4. Server returns a signed JWT token
@@ -162,8 +163,16 @@ https://service-tracking-backend-latest.onrender.com/doc/
 
 | Method | Endpoint           | Description                 |
 | ------ | ------------------ | --------------------------- |
-| POST   | /api/auth/register | Register a new user         |
+| POST   | /api/auth/register | Register a new customer     |
 | POST   | /api/auth/login    | Login and receive JWT token |
+
+### Users
+
+| Method | Endpoint             | Description                                       |
+| ------ | -------------------- | ------------------------------------------------- |
+| GET    | /api/users/customers | Get all customers                                 |
+| GET    | /api/users/team      | Get staff and technician accounts (Admin only)    |
+| POST   | /api/users           | Create a staff or technician account (Admin only) |
 
 ### Service Requests
 
@@ -415,7 +424,8 @@ leta373/service-tracking-backend:latest
 
 On startup, the application automatically seeds:
 
-- Roles (Customer, Staff, Technician)
+- Roles (Customer, Staff, Technician, Admin)
+- The first admin, if none exists and `FIRST_ADMIN_EMAIL` and `FIRST_ADMIN_PASSWORD` are set
 - Statuses (Created, Assigned, InProgress, Completed, Cancelled)
 - Services (Plumbing, Electrical, IT Support, Cleaning, etc.)
 - Locations (sample addresses)

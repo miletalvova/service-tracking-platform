@@ -43,6 +43,10 @@ export default function Navbar() {
                                 <Link to="/jobs">My Jobs</Link>
                             </>
                         )}
+
+                        {role === "Admin" && (
+                            <Link to="/admin">Team Accounts</Link>
+                        )}
                     </>
                 )}
             </div>
